@@ -1,0 +1,200 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(20, 10, 35, 0.95) !important;
+    padding: 18px;
+}
+
+.navbar-brand {
+    color: #ff8ac4 !important;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-link {
+    color: white !important;
+    font-size: 16px;
+    margin-left: 18px;
+    position: relative;
+    transition: 0.4s;
+}
+
+.nav-link:hover {
+    color: #ff80bd !important;
+    transform: translateY(-4px);
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: #ff80bd;
+    left: 0;
+    bottom: 0;
+    transition: 0.4s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        -45deg,
+        #7b2ff7,
+        #f107a3,
+        #6a11cb,
+        #ff69b4
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 9s ease infinite;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* HEADING */
+
+.hero h1 {
+    font-size: 55px;
+    font-weight: bold;
+    animation: slideDown 1.5s ease;
+    text-shadow: 0 0 15px white;
+}
+
+.hero p {
+    font-size: 22px;
+    margin: 20px;
+    animation: fadeIn 2s ease;
+}
+
+/* BUTTON */
+
+.hero .btn {
+    padding: 13px 35px;
+    border-radius: 30px;
+    color: #a00070;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+    transition: 0.4s;
+}
+
+.hero .btn:hover {
+    background: #25103e;
+    color: white;
+    transform: scale(1.15);
+}
+
+/* ANIMATIONS */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 5px white;
+    }
+    50% {
+        box-shadow: 0 0 25px white;
+    }
+}
+
+/* FLOATING CIRCLES */
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    animation: float 0.20s infinite ease-in-out;
+}
+
+.circle.one {
+    width: 150px;
+    height: 150px;
+    top: 15%;
+    left: 10%;
+}
+
+.circle.two {
+    width: 100px;
+    height: 100px;
+    bottom: 15%;
+    right: 15%;
+    animation-delay: 2s;
+}
+
+.circle.three {
+    width: 65px;
+    height: 65px;
+    top: 20%;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-45px) rotate(180deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .navbar-nav {
+        text-align: center;
+    }
+}
